@@ -1,0 +1,6 @@
+outs:
+- md5: ce7cfeb0d96128d11e47b53a992b3a70.dir
+  size: 67025914
+  nfiles: 3
+  hash: md5
+  path: damage

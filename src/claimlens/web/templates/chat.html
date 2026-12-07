@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block main %}
+{% if showcase %}
+<section class="chat" aria-labelledby="chat-title">
+  <div>
+    <p class="eyebrow">Customer · recorded</p>
+    <h1 id="chat-title">A recorded claim chat</h1>
+    <p class="muted">A scripted customer reporting a claim to the intake agent (Claude Haiku). In the
+      local app this is a live chat with photo uploads; the showcase only replays it.</p>
+  </div>
+  <ol class="messages">
+  {% for turn in transcript %}<li class="{{ turn.role }}">{{ turn.text }}</li>{% endfor %}
+  </ol>
+  <p><a href="/claims">See the claims this produced</a></p>
+</section>
+{% else %}
+<section class="chat" aria-labelledby="chat-title">
+  <div>
+    <p class="eyebrow">Customer</p>
+    <h1 id="chat-title">File a claim</h1>
+    <p class="muted">Tell us what happened. We will ask for a few details and three photos: the whole car, the damage close up, and the number plate.</p>
+  </div>
+  <ol id="messages" class="messages" aria-live="polite"></ol>
+  <form id="chat-form" class="composer" hidden>
+    <label for="text" class="sr">Your answer</label>
+    <input id="text" name="text" autocomplete="off" maxlength="4000" placeholder="Type your answer">
+    <button id="send" type="submit" class="primary">Send</button>
+    <label id="photo-label" for="photo" class="photo-pick" hidden>Add the photo</label>
+    <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+  </form>
+  <button id="start" type="button" class="primary">Start a claim</button>
+  <p id="chat-error" class="error" role="alert" hidden></p>
+  <p id="done" class="done" hidden></p>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if not showcase %}<script src="/static/chat.js"></script>{% endif %}{% endblock %}
